@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import LandingPage from './components/LandingPage';
+import DemoPage from './components/DemoPage';
+import VisionPage from './components/VisonPage';
 
 function App() {
-  return (
+  const [currentPage, setCurrentPage] = useState('landing');
+
+  const renderPage = () => {
+    switch(currentPage) {
+      case 'landing':
+        return <LandingPage onNavigate={setCurrentPage} />;
+      case 'demo':
+        return <DemoPage onNavigate={setCurrentPage} />;
+      case 'vision':
+        return <VisionPage onNavigate={setCurrentPage} />;
+      default:
+        return <LandingPage onNavigate={setCurrentPage} />;
+    }
+  };
+
+  return (  
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {renderPage()}
     </div>
   );
 }
